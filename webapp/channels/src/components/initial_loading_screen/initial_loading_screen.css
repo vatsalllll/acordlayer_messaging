@@ -7,9 +7,9 @@ body {
 }
 
 .LoadingScreen {
-    --background-color: #f4f4f6;
-    --background-color-highlight: #ffffff;
-    --stipple-color: #1e325c;
+    --background-color: #3E103F;
+    --background-color-highlight: #3E103F;
+    --stipple-color: #3E103F;
     --stipple-opacity: 0.08;
     position: absolute;
     z-index: 100;
@@ -28,9 +28,9 @@ body {
 }
 
 .LoadingScreen--darkMode {
-    --background-color-highlight: #28427b;
-    --background-color: #1e325c;
-    --stipple-color: #14213e;
+    --background-color-highlight: #3E103F;
+    --background-color: #3E103F;
+    --stipple-color: #3E103F;
     --stipple-opacity: 0.8;
 }
 
@@ -41,6 +41,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
+    display: none;
 }
 .LoadingScreen__background {
     background: var(--background-color);
@@ -79,7 +80,8 @@ body {
     --ease-in-out: var(--ease-in-out-cubic);
     --ease-in-out-compass-shrink: cubic-bezier(0.1, 0.25, 0.3, 1);
 
-    opacity: 1;
+    opacity: 0;
+    display: none;
     transform: scale3d(1, 1, 1);
 }
 

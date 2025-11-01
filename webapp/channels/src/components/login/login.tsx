@@ -523,7 +523,7 @@ const Login = ({onCustomizeHeader}: LoginProps) => {
         const loginPlaceholders = [];
 
         if (enableSignInWithEmail) {
-            loginPlaceholders.push(formatMessage({id: 'login.email', defaultMessage: 'Email'}));
+            loginPlaceholders.push(formatMessage({id: 'login.email', defaultMessage: 'name@work-email.com'}));
         }
 
         if (enableSignInWithUsername) {
@@ -768,10 +768,10 @@ const Login = ({onCustomizeHeader}: LoginProps) => {
         }
 
         if (!enableBaseLogin && enableExternalSignup) {
-            return formatMessage({id: 'login.cardtitle.external', defaultMessage: 'Log in with one of the following:'});
+            return formatMessage({id: 'login.cardtitle.external', defaultMessage: 'Sign in with one of the following:'});
         }
 
-        return formatMessage({id: 'login.cardtitle', defaultMessage: 'Log in'});
+        return 'Log in, collaborate with your organization';
     };
 
     const getMessageSubtitle = () => {
@@ -786,11 +786,7 @@ const Login = ({onCustomizeHeader}: LoginProps) => {
             ) : null;
         }
 
-        return (
-            <p className='login-body-message-subtitle'>
-                {formatMessage({id: 'login.subtitle', defaultMessage: 'Collaborate with your team in real-time'})}
-            </p>
-        );
+        return null;
     };
 
     const getResetPasswordLink = () => {
@@ -861,6 +857,12 @@ const Login = ({onCustomizeHeader}: LoginProps) => {
 
         return (
             <>
+                <div className="slack-logo-container">
+                    <img 
+                        src="https://1000logos.net/wp-content/uploads/2021/06/Slack-logo.png" 
+                        alt="Slack"
+                    />
+                </div>
                 <div
                     className={classNames(
                         'login-body-message',
@@ -878,15 +880,9 @@ const Login = ({onCustomizeHeader}: LoginProps) => {
                             src={Client4.getBrandImageUrl('0')}
                             onError={handleBrandImageError}
                         />
-                    ) : (
-                        <h1 className='login-body-message-title'>
-                            {formatMessage({id: 'login.title', defaultMessage: 'Log in to your account'})}
-                        </h1>
-                    )}
-                    {getMessageSubtitle()}
+                    ) : null}
                 </div>
                 <div className='login-body-action'>
-                    {!isMobileView && getAlternateLink()}
                     <div className={classNames('login-body-card', {'custom-branding': enableCustomBrand, 'with-error': hasError})}>
                         <div
                             className='login-body-card-content'
@@ -894,7 +890,7 @@ const Login = ({onCustomizeHeader}: LoginProps) => {
                             <p className='login-body-card-title'>
                                 {getCardTitle()}
                             </p>
-                            {enableCustomBrand && getMessageSubtitle()}
+                            {getMessageSubtitle()}
                             {alertBanner && (
                                 <AlertBanner
                                     id='login-body-card-banner'
@@ -966,6 +962,7 @@ const Login = ({onCustomizeHeader}: LoginProps) => {
                             )}
                         </div>
                     </div>
+                    {getAlternateLink()}
                 </div>
             </>
         );

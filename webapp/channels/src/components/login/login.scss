@@ -6,13 +6,36 @@
 .login-body {
     display: flex;
     flex-direction: column;
-    padding-bottom: 32px;
+    padding: 40px 0;
     margin: auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #fff;
+    background-image: none !important;
+
+    .slack-logo-container {
+        margin-bottom: 32px;
+        text-align: center;
+        
+        svg {
+            width: 140px;
+            height: auto;
+        }
+        
+        img {
+            width: 140px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+    }
 
     .login-body-action {
         display: flex;
         flex-direction: column;
-        align-items: flex-end;
+        align-items: center;
+        width: 100%;
 
         @media (max-width: 700px) {
             width: 100%;
@@ -20,13 +43,27 @@
     }
 
     .login-body-alternate-link {
-        margin-bottom: 18px;
+        margin-top: 24px;
+        text-align: center;
+        font-size: 14px;
+        width: 100%;
+        
+        a {
+            color: #1264a3;
+            text-decoration: none;
+            font-weight: 400;
+            
+            &:hover {
+                text-decoration: underline;
+            }
+        }
     }
 
     .login-body-content {
         display: flex;
         height: fit-content;
         flex: 1;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
 
@@ -38,7 +75,7 @@
         }
 
         .login-body-message {
-            display: flex;
+            display: none;
             width: 540px;
             flex-flow: column;
             align-self: flex-start;
@@ -92,13 +129,14 @@
         }
 
         .login-body-card {
-            width: 540px;
+            width: 400px;
+            max-width: 400px;
             box-sizing: border-box;
-            border: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
-            border-radius: 8px;
-            margin-left: 60px;
-            background-color: var(--center-channel-bg);
-            box-shadow: var(--elevation-5);
+            border: none;
+            border-radius: 0;
+            margin-left: 0;
+            background-color: transparent;
+            box-shadow: none;
 
             &.with-error {
                 @include mixins.shake-horizontally;
@@ -108,17 +146,20 @@
                 display: flex;
                 flex: 1;
                 flex-flow: column;
-                padding: 48px 56px;
+                padding: 0;
                 border: none;
                 box-shadow: none;
 
                 .login-body-card-title {
-                    color: var(--center-channel-color);
-                    font-family: 'Metropolis';
-                    font-size: 22px;
+                    color: #1d1c1d;
+                    font-family: 'Metropolis', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                    font-size: 48px;
                     font-style: normal;
-                    font-weight: 600;
-                    line-height: 28px;
+                    font-weight: 700;
+                    line-height: 46px;
+                    text-align: center;
+                    margin-bottom: 12px;
+                    letter-spacing: -0.02em;
                 }
 
                 .login-body-custom-branding-markdown,
@@ -133,10 +174,80 @@
                 .login-body-card-form {
                     .login-body-card-form-input {
                         margin-top: 22px;
+                        
+                        input {
+                            box-shadow: none !important;
+                            border: 1px solid #ddd;
+                            background-color: #fff;
+                            color: #1d1c1d;
+                            font-size: 18px;
+                            padding: 11px 12px 13px;
+                            border-radius: 4px;
+                            height: auto;
+                            
+                            &:focus {
+                                box-shadow: 0 0 0 4px rgba(29, 155, 209, 0.3) !important;
+                                border-color: #1d9bd1;
+                                outline: none;
+                            }
+                            
+                            &::placeholder {
+                                color: #616061;
+                                font-size: 18px;
+                            }
+                            
+                            &:disabled {
+                                background-color: #f8f8f8;
+                            }
+                        }
+                        
+                        // Remove any icon backgrounds
+                        .Input__icon {
+                            background: transparent !important;
+                            
+                            svg {
+                                background: transparent !important;
+                            }
+                        }
                     }
 
                     .login-body-card-form-password-input {
-                        margin-top: 24px;
+                        margin-top: 16px;
+                        
+                        input {
+                            box-shadow: none !important;
+                            border: 1px solid #ddd;
+                            background-color: #fff;
+                            color: #1d1c1d;
+                            font-size: 18px;
+                            padding: 11px 12px 13px;
+                            border-radius: 4px;
+                            height: auto;
+                            
+                            &:focus {
+                                box-shadow: 0 0 0 4px rgba(29, 155, 209, 0.3) !important;
+                                border-color: #1d9bd1;
+                                outline: none;
+                            }
+                            
+                            &::placeholder {
+                                color: #616061;
+                                font-size: 18px;
+                            }
+                            
+                            &:disabled {
+                                background-color: #f8f8f8;
+                            }
+                        }
+                        
+                        // Remove black box from password toggle
+                        button {
+                            background: transparent !important;
+                            
+                            svg {
+                                background: transparent !important;
+                            }
+                        }
                     }
 
                     .login-body-card-form-link {
@@ -145,7 +256,21 @@
 
                         a {
                             @include mixins.link;
+                            color: #1264a3;
+                            
+                            &:hover {
+                                text-decoration: underline;
+                            }
                         }
+                    }
+                    
+                    .login-body-card-subtitle {
+                        color: #454245;
+                        font-size: 15px;
+                        font-weight: 400;
+                        line-height: 1.5;
+                        text-align: center;
+                        margin-bottom: 32px;
                     }
 
                     .login-body-card-form-button-submit {
@@ -154,6 +279,22 @@
 
                         width: 100%;
                         margin-top: 30px;
+                        background-color: #4a154b;
+                        border: none;
+                        color: #fff;
+                        font-weight: 900;
+                        font-size: 18px;
+                        box-shadow: none;
+                        padding: 14px 20px;
+                        border-radius: 4px;
+                        
+                        &:hover {
+                            background-color: #611f69;
+                        }
+                        
+                        &:active {
+                            background-color: #350d36;
+                        }
                     }
                 }
 

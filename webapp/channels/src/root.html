@@ -33,9 +33,18 @@
 
     <!-- We need this CSS first to show the initial loading screen -->
     <link id="initialLoadingScreenCSS" rel='stylesheet' href='/static/css/initial_loading_screen.css'>
+    <style>
+        /* Hide the initial loading screen completely */
+        #initialPageLoadingScreen {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+        }
+    </style>
 </head>
 <body class='font--open_sans enable-animations'>
-    <%= require('html-loader!./components/initial_loading_screen/initial_loading_screen_template.html').default %>
+    <!-- Splash screen disabled -->
+    <!-- <%= require('html-loader!./components/initial_loading_screen/initial_loading_screen_template.html').default %> -->
     <div id='root'></div>
     <div id='root-portal'></div>
     <%= require('html-loader!./components/no_script/no_script_template.html').default %>

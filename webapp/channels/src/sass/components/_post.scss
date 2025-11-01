@@ -546,7 +546,7 @@
     position: relative;
     overflow: hidden;
     max-width: 100%;
-    padding: 8px 0.5em 0 1.5em; // If this needs to be changed then .post-row__padding needs to be adjusted accordingly
+    padding: 8px 16px 8px 72px; // Increased left padding for avatar space
     transition: height 200ms, background-color 200ms;
     word-wrap: break-word;
 
@@ -1192,7 +1192,7 @@
         position: relative;
         display: table;
         width: 100%;
-        padding: 0 8px 0 5px; // if the left margin changes, the margin of post-pre-header__icons-container needs to be adjusted accordingly
+        padding: 0 8px 0 64px; // Increased left padding to account for avatar position
         margin: 0 auto;
         table-layout: fixed;
 
@@ -1214,7 +1214,7 @@
     .post-preview__header {
         display: flex;
         width: 100%;
-        align-items: center;
+        align-items: baseline; // Align items with text baseline for Slack-like look
         margin-bottom: 2px;
         white-space: nowrap;
 
@@ -1284,9 +1284,11 @@
     }
 
     .post__img {
-        width: 53px; // if this changes, the width of post-pre-header__icons-container needs to be adjusted accordingly
-        padding-right: 10px; // if this changes, the padding of post-pre-header__icons-container needs to be adjusted accordingly
-        text-align: right;
+        position: absolute;
+        left: 16px;
+        width: 44px; // Slack uses 44px avatars
+        padding-right: 12px;
+        text-align: left;
 
         .icon {
             fill: functions.v(center-channel-color);
