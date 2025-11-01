@@ -35,6 +35,10 @@ export class InitialLoadingScreenClass {
     }
 
     private init() {
+        // Always destroy the loading screen immediately - splash screen disabled
+        this.destroy();
+        return;
+
         if (isDesktopApp()) {
             // Let Mattermost desktop handle the loading screen
             this.destroy();
