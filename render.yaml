@@ -1,0 +1,40 @@
+services:
+  # Mattermost Application Server
+  - type: web
+    name: mattermost-server
+    env: docker
+    region: oregon
+    plan: starter
+    dockerfilePath: ./server/build/Dockerfile
+    dockerContext: ./server
+    envVars:
+      - key: MM_SQLSETTINGS_DRIVERNAME
+        value: postgres
+      - key: MM_SQLSETTINGS_DATASOURCE
+        fromDatabase:
+          name: mattermost-db
+          property: connectionString
+      - key: MM_SERVICESETTINGS_SITEURL
+        sync: false
+      - key: MM_SERVICESETTINGS_LISTENADDRESS
+        value: :8065
+      - key: MM_SERVICESETTINGS_ENABLEDEVELOPER
+        value: false
+      - key: MM_FILESETTINGS_DRIVERNAME
+        value: local
+      - key: MM_FILESETTINGS_DIRECTORY
+        value: /mattermost/data
+      - key: PORT
+        value: 8065
+    healthCheckPath: /api/v4/system/ping
+    disk:
+      name: mattermost-data
+      mountPath: /mattermost/data
+      sizeGB: 10
+
+databases:
+  - name: mattermost-db
+    databaseName: mattermost
+    user: mattermost
+    plan: starter
+    region: oregon
