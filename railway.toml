@@ -1,0 +1,6 @@
+[build]
+builder = "NIXPACKS"
+buildCommand = "cd server && make build"
+
+[deploy]
+startCommand = "cd server && ./bin/mattermost"
