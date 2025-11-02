@@ -3,18 +3,24 @@ FROM golang:1.24.6-bullseye AS builder
 
 WORKDIR /app
 
-# Install Node.js and npm
-RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
-    apt-get update && \
-    apt-get install -y nodejs npm build-essential autoconf libtool pkg-config python3 python3-dev && \
-    npm install -g npm@10
-
-# Install basic build dependencies for native modules
-RUN apt-get install -y --no-install-recommends \
+# Install dependencies
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
     git \
+    build-essential \
+    autoconf \
+    libtool \
+    pkg-config \
+    python3 \
+    python3-dev \
     && rm -rf /var/lib/apt/lists/*
+
+# Install Node.js and npm
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && \
+    apt-get install -y --no-install-recommends nodejs && \
+    npm install -g npm@10
 
 # Copy the entire source code
 COPY . .
