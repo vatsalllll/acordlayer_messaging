@@ -4,3 +4,6 @@ buildCommand = "cd server && make build"
 
 [deploy]
 startCommand = "cd server && ./bin/mattermost"
+
+[nixpacks]
+goVersion = "1.24"
