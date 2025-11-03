@@ -1,6 +1,7 @@
 .team-sidebar {
+    display: none; // Hide the original team sidebar, replaced by organization sidebar
     z-index: 17;
-    display: flex;
+    /*display: flex;*/
     overflow: hidden;
     width: 65px;
     flex-direction: column;

@@ -41,25 +41,9 @@ const Badge = styled.span`
     line-height: 16px;
 `;
 
-const ProductBrandingFreeEdition = (): JSX.Element => {
-    const license = useSelector(getLicense);
-
-    let badgeText = '';
-    if (license?.SkuShortName === LicenseSkus.Entry) {
-        badgeText = 'ENTRY EDITION';
-    } else if (license?.IsLicensed === 'false') {
-        badgeText = 'TEAM EDITION';
-    }
-
-    return (
-        <ProductBrandingFreeEditionContainer tabIndex={-1}>
-            <StyledLogo
-                width={116}
-                height={20}
-            />
-            <Badge>{badgeText}</Badge>
-        </ProductBrandingFreeEditionContainer>
-    );
+const ProductBrandingFreeEdition = (): JSX.Element | null => {
+    // Completely hide the free edition branding
+    return null;
 };
 
 export default ProductBrandingFreeEdition;

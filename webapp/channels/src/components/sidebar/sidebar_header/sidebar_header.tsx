@@ -34,20 +34,7 @@ const SidebarHeader = (props: Props) => {
     return (
         <div className='sidebarHeaderContainer'>
             <SidebarTeamMenu currentTeam={currentTeam}/>
-            {(props.canCreateChannel || props.canJoinPublicChannel) && (
-                <SidebarBrowseOrAddChannelMenu
-                    canCreateChannel={props.canCreateChannel}
-                    onCreateNewChannelClick={props.showNewChannelModal}
-                    canJoinPublicChannel={props.canJoinPublicChannel}
-                    onBrowseChannelClick={props.showMoreChannelsModal}
-                    onOpenDirectMessageClick={props.handleOpenDirectMessagesModal}
-                    canCreateCustomGroups={props.canCreateCustomGroups}
-                    onCreateNewUserGroupClick={props.showCreateUserGroupModal}
-                    unreadFilterEnabled={props.unreadFilterEnabled}
-                    onCreateNewCategoryClick={props.showCreateCategoryModal}
-                    onInvitePeopleClick={props.invitePeopleModal}
-                />
-            )}
+            {/* Hidden: Add channel menu with + button */}
         </div>
     );
 };

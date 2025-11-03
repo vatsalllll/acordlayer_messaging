@@ -17,9 +17,9 @@ const GlobalHeaderContainer = styled.header`
     flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
-    height: 44px;
+    height: 40px;
     color: rgba(var(--sidebar-text-rgb), 0.64);
-    padding: 0 4px 0 8px;
+    padding: 4px 12px 4px 16px;
     z-index: 99;
 
     > * + * {

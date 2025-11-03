@@ -120,6 +120,9 @@ body.app__body #root {
         "header header header" min-content
         "team-sidebar main app-sidebar"
         "footer footer footer" min-content / var(--columns);
+    
+    // Add left padding to account for organization sidebar with 15px gap
+    padding-left: 55px; // 65px sidebar + 15px gap
 
     > :only-child {
         grid-area: main;
@@ -167,7 +170,7 @@ body.app__body #root {
         background-color: var(--sidebar-bg);
         border: var(--border-light);
         margin: 0 4px 4px 4px;
-        border-radius: var(--radius-l);
+        border-radius: 0 var(--radius-l) var(--radius-l) 0; // No radius on left side for organization sidebar
         grid-area: main;
         grid-template: "lhs center rhs";
         grid-template-columns: min-content minmax(385px, 1fr) min-content;

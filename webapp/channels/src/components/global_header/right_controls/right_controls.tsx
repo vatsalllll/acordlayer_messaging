@@ -74,17 +74,6 @@ const RightControls = ({productId = null}: Props): JSX.Element => {
                     pluggableId={productId}
                 />
             )}
-            <StyledCustomizeYourExperienceTour id='CustomizeYourExperienceTour'>
-                {
-                    isChannels(productId) ? (
-                        <>
-                            <SettingsButton/>
-                            {showCustomizeTip && <CustomizeYourExperienceTour/>}
-                        </>
-                    ) : null
-                }
-                <UserAccountMenu/>
-            </StyledCustomizeYourExperienceTour>
         </RightControlsContainer>
     );
 };
