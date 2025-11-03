@@ -1,0 +1,260 @@
+// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+// See LICENSE.txt for license information.
+
+.OrganizationSidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 65px;
+    background-color: #360e37; // Darker purple - two shades darker than #3E103F
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000; // Higher z-index to ensure visibility
+    padding: 48px 0 12px 0; // Top padding: 40px (global header) + 8px spacing
+
+    &__organizations {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        overflow-y: auto;
+        padding: 0 8px;
+
+        // Custom scrollbar
+        &::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+        }
+
+        &::-webkit-scrollbar-track {
+            background-color: transparent;
+        }
+    }
+
+    &__divider {
+        display: none; // Hidden - no line between organization icon and navigation
+        width: 40px;
+        height: 1px;
+        background-color: rgba(255, 255, 255, 0.2);
+        margin: 8px 0;
+        gap: 12px;
+    }
+
+    &__navigation {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px; // Increased gap between navigation items
+        width: 100%;
+        padding: 0 8px;
+        margin-bottom: auto;
+    }
+
+    &__footer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 12px 8px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    &__add-button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.1);
+        border: none; // Removed dashed border
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 20px;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .icon {
+            font-size: 20px;
+        }
+    }
+}
+
+.OrganizationIcon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 0;
+    position: relative;
+
+    &__content {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 700;
+        color: #3E103F;
+        text-transform: uppercase;
+    }
+
+    &:hover {
+        border-radius: 12px;
+        transform: scale(1.05);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    &--active {
+        border-radius: 12px;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+
+        &:hover {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5),
+                        0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+    }
+}
+
+.UserProfileButton {
+    position: relative;
+
+    &__avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        border: 2px solid transparent;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        padding: 0;
+        background: transparent;
+        overflow: hidden;
+
+        &:hover {
+            border-radius: 12px;
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+        }
+
+        .Avatar {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &__menu {
+        position: absolute;
+        bottom: 50px;
+        left: 65px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        padding: 8px;
+        min-width: 200px;
+        z-index: 1000;
+
+        button {
+            width: 100%;
+            padding: 8px 12px;
+            border: none;
+            background: transparent;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+
+            &:hover {
+                background-color: rgba(var(--button-bg-rgb), 0.08);
+            }
+        }
+    }
+}
+
+// Adjust the main layout to accommodate the organization sidebar
+.app__body {
+    .channel-view {
+        margin-left: 0; // No margin needed
+    }
+}
+
+// Adjust team sidebar if it still exists
+.team-sidebar {
+    left: 0; // No offset needed
+}
+
+.navigation-icon {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.7);
+    gap: 10px; // Increased gap between icon and text from 4px to 6px
+
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px; // Increased icon size from 20px to 24px
+        
+        .icon {
+            font-size: 24px; // Increased icon size from 20px to 24px
+        }
+    }
+
+    &__label {
+        font-size: 11px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.8);
+        text-align: center;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        border-radius: 8px;
+
+        .navigation-icon__label {
+            color: #ffffff;
+        }
+    }
+
+    &--active {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+
+        .navigation-icon__label {
+            color: #ffffff;
+        }
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+    }
+}

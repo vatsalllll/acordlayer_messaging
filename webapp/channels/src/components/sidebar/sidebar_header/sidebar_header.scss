@@ -1,11 +1,11 @@
 .sidebarHeaderContainer {
     display: flex;
-    height: 55px;
+    height: 48px;
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    padding: 0 16px;
+    padding: 8px 16px;
     color: var(--sidebar-header-text-color);
 
     button#sidebarTeamMenuButton {

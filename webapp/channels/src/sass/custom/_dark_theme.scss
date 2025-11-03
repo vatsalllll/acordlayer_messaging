@@ -1,0 +1,87 @@
+// Custom dark theme overrides for black background
+// This file overrides the default center channel background to black
+
+:root {
+    // Main content area background - black
+    --center-channel-bg: #000000 !important;
+    --center-channel-bg-rgb: 0, 0, 0 !important;
+    
+    // Text input areas - dark gray/black
+    --center-channel-color: #ffffff !important;
+    --center-channel-color-rgb: 255, 255, 255 !important;
+    
+    // Post background
+    --post-background: #1a1a1a !important;
+}
+
+// Override for main content area
+.app__content {
+    background: #000000 !important;
+}
+
+// Post message area background
+.post-create {
+    background: #1a1a1a !important;
+    
+    .textbox-preview-area,
+    .post-textbox {
+        background: #1a1a1a !important;
+        color: #ffffff !important;
+    }
+}
+
+// Text input background
+.post-create__container {
+    background: #1a1a1a !important;
+    
+    .custom-textarea {
+        background: #1a1a1a !important;
+        color: #ffffff !important;
+    }
+}
+
+// Advanced text editor
+.AdvancedTextEditor {
+    background: #1a1a1a !important;
+    
+    .ProseMirror {
+        background: #1a1a1a !important;
+        color: #ffffff !important;
+    }
+}
+
+// Message posts
+.post {
+    background: transparent !important;
+    
+    .post__body {
+        background: transparent !important;
+    }
+}
+
+// Search bar
+.search-bar__container {
+    background: rgba(255, 255, 255, 0.1) !important;
+    
+    input {
+        background: transparent !important;
+        color: #ffffff !important;
+    }
+}
+
+// Channel header
+.channel-header {
+    background: #000000 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+// Scrollbar for center channel
+.post-list__dynamic {
+    &::-webkit-scrollbar-track {
+        background: #000000 !important;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3) !important;
+    }
+}

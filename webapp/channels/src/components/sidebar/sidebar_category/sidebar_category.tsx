@@ -310,21 +310,23 @@ export default class SidebarCategory extends React.PureComponent<Props, State> {
                 disableInteractiveElementBlocking={true}
             >
                 {(provided, snapshot) => {
-                    let inviteMembersButton = null;
-                    if (category.type === 'direct_messages' && !category.collapsed) {
-                        inviteMembersButton = (
-                            <InviteMembersButton
-                                className='followingSibling'
-                            />
-                        );
-                    }
+                    // Hidden: Invite Members button
+                    // let inviteMembersButton = null;
+                    // if (category.type === 'direct_messages' && !category.collapsed) {
+                    //     inviteMembersButton = (
+                    //         <InviteMembersButton
+                    //             className='followingSibling'
+                    //         />
+                    //     );
+                    // }
 
-                    let addChannelsCtaButton = null;
-                    if (category.type === 'channels' && !category.collapsed) {
-                        addChannelsCtaButton = (
-                            <AddChannelsCtaButton/>
-                        );
-                    }
+                    // Hidden: Add Channels button
+                    // let addChannelsCtaButton = null;
+                    // if (category.type === 'channels' && !category.collapsed) {
+                    //     addChannelsCtaButton = (
+                    //         <AddChannelsCtaButton/>
+                    //     );
+                    // }
 
                     return (
                         <div
@@ -381,8 +383,9 @@ export default class SidebarCategory extends React.PureComponent<Props, State> {
                                     );
                                 }}
                             </Droppable>
-                            {inviteMembersButton}
-                            {addChannelsCtaButton}
+                            {/* Hidden: Invite Members and Add Channels buttons */}
+                            {/* {inviteMembersButton} */}
+                            {/* {addChannelsCtaButton} */}
                         </div>
                     );
                 }}

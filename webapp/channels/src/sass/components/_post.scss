@@ -153,7 +153,7 @@
         }
 
         &.normal_post_list {
-            padding: 1em 0 0;
+            padding: 0.5em 0 0; // Reduced top padding from 1em to 0.5em
             overflow-y: scroll;
 
             .post-list__table {
@@ -163,7 +163,7 @@
             .post-list__content {
                 display: table-cell;
                 height: unset;
-                padding: 14px 0 7px;
+                padding: 14px 0 0; // Reduced bottom padding from 7px to 0
                 vertical-align: bottom;
             }
         }
@@ -316,7 +316,7 @@
 
     form {
         width: 100%;
-        padding: 0 15px 0;
+        padding: 0 15px 8px; // Reduced bottom padding from 0 to 8px
         margin: 0 auto;
     }
 
@@ -546,7 +546,7 @@
     position: relative;
     overflow: hidden;
     max-width: 100%;
-    padding: 8px 16px 8px 72px; // Increased left padding for avatar space
+    padding: 8px 16px 8px 16px; // Aligned with input box - 16px padding on all sides
     transition: height 200ms, background-color 200ms;
     word-wrap: break-word;
 
@@ -1192,7 +1192,7 @@
         position: relative;
         display: table;
         width: 100%;
-        padding: 0 8px 0 64px; // Increased left padding to account for avatar position
+        padding: 0; // Removed padding since parent .post now handles it
         margin: 0 auto;
         table-layout: fixed;
 
