@@ -76,7 +76,7 @@ const RightControls = ({productId = null}: Props): JSX.Element => {
             )}
             <StyledCustomizeYourExperienceTour>
                 {showCustomizeTip && <CustomizeYourExperienceTour/>}
-                <SettingsButton/>
+                {/* <SettingsButton/> */}
             </StyledCustomizeYourExperienceTour>
             <UserAccountMenu/>
         </RightControlsContainer>
