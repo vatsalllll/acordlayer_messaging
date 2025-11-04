@@ -546,8 +546,7 @@
     position: relative;
     overflow: hidden;
     max-width: 100%;
-    padding: 8px 16px 8px 16px; // Aligned with input box - 16px padding on all sides
-    transition: height 200ms, background-color 200ms;
+    padding: 8px 16px 8px 0px; 
     word-wrap: break-word;
 
     &:not(.post--editing):not(.post--editing):hover {
@@ -1190,15 +1189,17 @@
 
     .post__content {
         position: relative;
-        display: table;
+        display: block;
         width: 100%;
-        padding: 0; // Removed padding since parent .post now handles it
-        margin: 0 auto;
-        table-layout: fixed;
+        padding-left: 54px; // Left padding to account for avatar space (16px left + 44px width + 12px gap)
+        margin: 0;
 
-        .post__img,
+        .post__img {
+            display: block;
+        }
+
         .post__header-body {
-            display: table-cell;
+            display: block;
         }
 
         > div {

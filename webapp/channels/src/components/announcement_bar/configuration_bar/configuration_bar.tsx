@@ -251,42 +251,7 @@ const ConfigurationAnnouncementBar = (props: Props) => {
     }
 
     if (props.canViewSystemErrors && props.config?.SiteURL === '') {
-        const values = {
-            linkSite: (msg: ReactNode[]) => (
-                <ExternalLink
-                    href={props.siteURL}
-                    location='configuration_announcement_bar'
-                >
-                    {msg}
-                </ExternalLink>
-            ),
-            linkConsole: (msg: ReactNode[]) => (
-                <Link to='/admin_console/environment/web_server'>
-                    {msg}
-                </Link>
-            ),
-        };
-
-        let siteURLMessage;
-        if (props.config?.EnableSignUpWithGitLab === 'true') {
-            siteURLMessage = formatMessage({
-                id: 'announcement_bar.error.site_url_gitlab.full',
-                defaultMessage: 'Please configure your <linkSite>site URL</linkSite> either on the <linkConsole>System Console</linkConsole> or, if you\'re using GitLab Mattermost, in gitlab.rb.',
-            }, values);
-        } else {
-            siteURLMessage = formatMessage({
-                id: 'announcement_bar.error.site_url.full',
-                defaultMessage: 'Please configure your <linkSite>site URL</linkSite> on the <linkConsole>System Console</linkConsole>.',
-            }, values);
-        }
-
-        return (
-            <TextDismissableBar
-                allowDismissal={true}
-                text={siteURLMessage}
-                type={AnnouncementBarTypes.ANNOUNCEMENT}
-            />
-        );
+        return null;
     }
 
     return null;

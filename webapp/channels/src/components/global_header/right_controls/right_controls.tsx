@@ -74,6 +74,11 @@ const RightControls = ({productId = null}: Props): JSX.Element => {
                     pluggableId={productId}
                 />
             )}
+            <StyledCustomizeYourExperienceTour>
+                {showCustomizeTip && <CustomizeYourExperienceTour/>}
+                <SettingsButton/>
+            </StyledCustomizeYourExperienceTour>
+            <UserAccountMenu/>
         </RightControlsContainer>
     );
 };
